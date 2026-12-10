@@ -25,13 +25,18 @@ class Solution {
 
     public void dfs(TreeNode node, int k) {
 
-        if (node == null) return;
+        if (node == null || cnt >= k) return;
 
         dfs(node.left, k);
+
+        if (cnt >= k) return;
+
         cnt++;
         if (cnt == k) {
             result = node.val;
+            return;
         }
+
         dfs(node.right, k);
     }
 }
