@@ -16,25 +16,28 @@
 class Solution {
 
     private int preIndex = 0;
+    private Map<Integer, Integer> map = new HashMap<>();
 
     public TreeNode buildTree(int[] preorder, int[] inorder) {
-        return dfs(preorder, inorder, 0, inorder.length - 1);
+
+        for (int i = 0; i < inorder.length; i++) {
+            map.put(inorder[i], i);
+        }
+
+        return dfs(preorder, 0, inorder.length - 1);
     }
 
-    private TreeNode dfs(int[] preorder, int[] inorder, int left, int right) {
+    private TreeNode dfs(int[] preorder, int left, int right) {
 
         if (left > right) return null;
 
         TreeNode root = new TreeNode(preorder[preIndex]);
         preIndex++;
 
-        int mid;
-        for (mid = left; mid <= right; mid++) {
-            if (root.val == inorder[mid]) break;
-        }
+        int mid = map.get(root.val);
 
-        root.left = dfs(preorder, inorder, left, mid-1);
-        root.right = dfs(preorder, inorder, mid+1, right);
+        root.left = dfs(preorder, left, mid-1);
+        root.right = dfs(preorder, mid+1, right);
 
         return root;
     }
