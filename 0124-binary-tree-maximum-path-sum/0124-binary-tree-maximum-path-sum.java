@@ -19,8 +19,7 @@ class Solution {
 
     public int maxPathSum(TreeNode root) {
 
-        this.maxSum = Integer.MIN_VALUE;
-
+        maxSum = Integer.MIN_VALUE;
         dfs(root);
         return maxSum;
         
@@ -30,15 +29,10 @@ class Solution {
 
         if (node == null) return 0;
 
-        int left = dfs(node.left);
-        int right = dfs(node.right);
+        int left = Math.max(0, dfs(node.left));
+        int right = Math.max(0, dfs(node.right));
 
-        left = Math.max(0, left);
-        right = Math.max(0, right);
-
-        int subSum = left + right + node.val;
-
-        maxSum = Math.max(maxSum, subSum);
+        maxSum = Math.max(maxSum, node.val + left + right);
 
         return node.val + Math.max(left, right);
     }
