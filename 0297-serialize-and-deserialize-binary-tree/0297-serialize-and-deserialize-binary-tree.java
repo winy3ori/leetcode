@@ -9,49 +9,49 @@
  */
 public class Codec {
 
+    private int index;
+
     public String serialize(TreeNode root) {
 
         StringBuilder sb = new StringBuilder();
-        dfs(root, sb);
+        encode(root, sb);
         return sb.toString();
  
     }
 
-    private void dfs(TreeNode node, StringBuilder sb) {
+    private void encode(TreeNode node, StringBuilder sb) {
 
         if (node == null) {
-            sb.append("#").append(",");
+            sb.append("#,");
             return;
         }
 
         sb.append(node.val).append(",");
 
-        dfs(node.left, sb);
-        dfs(node.right, sb);
+        encode(node.left, sb);
+        encode(node.right, sb);
 
     }
-
-    private int index;
 
     public TreeNode deserialize(String data) {
 
-        index =0;
+        index = 0;
 
         String[] arr = data.split(",");
-        return build(arr);
+        return decode(arr);
 
     }
 
-    private TreeNode build(String[] value) {
+    private TreeNode decode(String[] values) {
 
-        String val = value[index++];
+        String val = values[index++];
 
         if (val.equals("#")) return null;
 
         TreeNode node = new TreeNode(Integer.parseInt(val));
 
-        node.left = build(value);
-        node.right = build(value);
+        node.left = decode(values);
+        node.right = decode(values);
 
         return node;
 
